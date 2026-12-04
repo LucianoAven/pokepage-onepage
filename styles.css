@@ -1,0 +1,260 @@
+:root {
+  --bg-dark: #111827;
+  --bg-card: #1f2937;
+  --accent: #ef4444;
+  --accent-secondary: #facc15;
+  --text-light: #f9fafb;
+  --text-muted: #9ca3af;
+  --error: #fca5a5;
+  --success: #4ade80;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Navbar y Menú Móvil */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: rgba(17, 24, 39, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--accent);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent-secondary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent-secondary);
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 5rem 1rem;
+  background: linear-gradient(135deg, #111827 0%, #291518 100%);
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Secciones y Grids */
+.section {
+  padding: 4rem 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bg-alt {
+  background-color: #161e2e;
+  max-width: 100%;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: var(--accent-secondary);
+}
+
+.info-grid, .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.info-card, .poke-card {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #374151;
+}
+
+.poke-card {
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.poke-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.poke-card img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin: 0 auto 0.5rem;
+  display: block;
+}
+
+.poke-id {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+.poke-card h3 {
+  text-transform: capitalize;
+  margin: 0.3rem 0 0.8rem;
+  font-size: 1.3rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--text-light);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin: 0 0.2rem 0.8rem;
+}
+
+.poke-stats {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #374151;
+  padding-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.filter-bar {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+select, input {
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #4b5563;
+  background: var(--bg-card);
+  color: var(--text-light);
+}
+
+/* Formulario */
+form {
+  max-width: 500px;
+  margin: 1.5rem auto 0;
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #374151;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.4rem;
+}
+
+.error-text {
+  color: var(--error);
+  font-size: 0.85rem;
+  min-height: 1.2rem;
+}
+
+.feedback-msg {
+  margin-top: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.status-msg {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--accent-secondary);
+}
+
+/* Botones */
+.btn-primary, .btn-top {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--text-light);
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover, .btn-top:hover {
+  background: #dc2626;
+}
+
+/* Footer */
+footer {
+  background: #0b0f19;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-top: 1px solid #374151;
+}
+
+.footer-content > * {
+  margin-bottom: 0.8rem;
+}
+
+footer a {
+  color: var(--accent-secondary);
+  text-decoration: none;
+}
+
+/* Responsive Móvil */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+}

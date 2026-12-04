@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéDex Explorer | Sitio Onepage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header y navegación -->
+  <header id="inicio">
+    <nav class="navbar">
+      <div class="logo">PokéExplorer</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#regiones">Información</a></li>
+        <li><a href="#pokedex-api">Pokédex API</a></li>
+        <li><a href="#registro">Registro</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <h1>Explora el Mundo Pokémon</h1>
+      <p>Consulta estadísticas, tipos e imágenes oficiales en tiempo real desde la PokéAPI.</p>
+      <a href="#pokedex-api" class="btn-primary">Abrir Pokédex</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Contenido principal -->
+    <section id="regiones" class="section">
+      <h2>Guía del Entrenador</h2>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>⚡ Tipos Elementales</h3>
+          <p>Cada Pokémon posee uno o dos tipos (Fuego, Agua, Planta, Eléctrico) que determinan sus fortalezas y debilidades en combate.</p>
+        </article>
+        <article class="info-card">
+          <h3>Estadísticas Base</h3>
+          <p>El peso, la altura y la experiencia base ayudan a planificar la estrategia ideal de entrenamiento.</p>
+        </article>
+        <article class="info-card">
+          <h3>Datos Oficiales</h3>
+          <p>Toda la información mostrada abajo se obtiene de forma dinámica mediante peticiones asíncronas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pokeapi -->
+    <section id="pokedex-api" class="section bg-alt">
+      <h2>Pokédex en Vivo</h2>
+      <div class="filter-bar">
+        <label for="region-select">Seleccionar Generación:</label>
+        <select id="region-select">
+          <option value="0">Kanto (1 - 9)</option>
+          <option value="151">Johto (152 - 160)</option>
+          <option value="251">Hoenn (252 - 260)</option>
+          <option value="386">Sinnoh (387 - 395)</option>
+        </select>
+      </div>
+
+      <!-- Mensaje de carga / error -->
+      <p id="status-message" class="status-msg">Cargando Pokémon...</p>
+
+      <!-- Contenedor donde JS inyectará las tarjetas -->
+      <div id="pokemon-container" class="cards-grid"></div>
+    </section>
+
+    <!-- Formulario con validación -->
+    <section id="registro" class="section">
+      <h2>Registro de Entrenador</h2>
+      <p>Inscríbete para recibir noticias de torneos y eventos especiales.</p>
+      
+      <form id="trainer-form" novalidate>
+        <div class="form-group">
+          <label for="nombre">Nombre de Entrenador *</label>
+          <input type="text" id="nombre" placeholder="Ej: Ash Ketchum">
+          <small class="error-text" id="error-nombre"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" placeholder="entrenador@pokemail.com">
+          <small class="error-text" id="error-email"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="inicial">Pokémon Inicial Favorito</label>
+          <select id="inicial">
+            <option value="bulbasaur">Bulbasaur (Planta)</option>
+            <option value="charmander">Charmander (Fuego)</option>
+            <option value="squirtle">Squirtle (Agua)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Registrarme</button>
+        <p id="form-feedback" class="feedback-msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>Desarrollado por <strong>Luciano Avendaño</strong> | Contacto: <a href="mailto:luavendano22@gmail.com">luavendano22@gmail.com</a></p>
+      <div class="quick-links">
+        <a href="#inicio">Inicio</a> |
+        <a href="#regiones">Información</a> |
+        <a href="#pokedex-api">Pokédex</a> |
+        <a href="#registro">Registro</a>
+      </div>
+      <p>&copy; <span id="current-year"></span> PokéExplorer. Todos los derechos reservados.</p>
+      <button id="scroll-top-btn" class="btn-top">⬆ Volver arriba</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
